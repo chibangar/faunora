@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faunora: versão de teste</title>
+<meta name="description" content="Explora uma ilha enorme e faz amizade com 151 criaturas originais. Versão de teste grátis para Windows.">
+<meta property="og:title" content="Faunora: versão de teste">
+<meta property="og:description" content="Explora uma ilha enorme e faz amizade com 151 criaturas originais.">
+<meta property="og:image" content="https://chibangar.github.io/faunora/img/partilha.jpg">
+<link rel="icon" href="img/icone.jpg">
+<style>
+:root{--noite:#0a1840;--mar:#12689c;--areia:#fff6dc;--sol:#ffc65c;--tinta:#1b2547}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 "Trebuchet MS","Segoe UI",sans-serif;color:var(--tinta);background:var(--areia)}
+html[lang^=pt] .en,html[lang=en] .pt{display:none!important}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0 0 .7em;color:var(--noite);text-wrap:balance}
+.meio{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:64px 0}
+.topo{background:linear-gradient(#0a184000 45%,#0a1840),url(img/capa.jpg) 58% 0/auto 100% no-repeat,var(--noite);height:min(72vh,660px);position:relative}
+.lingua{position:absolute;top:16px;right:16px;font:inherit;font-weight:bold;padding:8px 16px;min-height:44px;border:2px solid var(--noite);border-radius:10px;background:var(--areia);color:var(--noite);cursor:pointer}
+.entrada{background:var(--noite);color:#fff;text-align:center;padding:0 0 56px}
+.entrada img{display:block;width:min(560px,86%);height:auto;margin:-90px auto 0;position:relative}
+.entrada p{max-width:36em;margin:18px auto 26px}
+.botao{display:inline-block;background:var(--sol);color:var(--noite);font-weight:bold;font-size:1.25rem;padding:15px 32px;border-radius:14px;text-decoration:none;box-shadow:0 5px 0 #c27a1c}
+.botao:hover{background:#ffd685}.botao:active{transform:translateY(4px);box-shadow:0 1px 0 #c27a1c}
+:focus-visible{outline:3px solid #e2542b;outline-offset:3px}
+.nota{font-size:.95rem;opacity:.9}.entrada a:not(.botao){color:var(--sol)}
+video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;background:#000}
+.fotos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fotos figure{margin:0}.fotos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:12px}
+figcaption{padding-top:8px}
+.instalar{background:#d9f0ea}
+ol{padding-left:1.4em;margin:0;max-width:44em}li{margin-bottom:.7em}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}dt{font-weight:bold}dd{margin:0}
+kbd{font:inherit;font-weight:bold;background:#fff;border:1px solid #b9b08d;border-bottom-width:3px;border-radius:6px;padding:0 8px}
+footer{background:var(--noite);color:#dce5ff;padding:36px 0;font-size:.95rem}
+@media(max-width:700px){.fotos,.dois{grid-template-columns:1fr}.topo{height:52vh}.entrada img{margin-top:-50px}section{padding:44px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo"><button class="lingua" id="lingua" type="button">English</button></header>
+<main>
+<div class="entrada"><div class="meio">
+<h1 style="margin:0"><img src="img/logo.png" alt="Faunora" width="1000" height="220"></h1>
+<p class="pt">Explora uma ilha enorme, faz amizade com 151 criaturas originais e voa nas costas delas por cima do mar.</p>
+<p class="en">Explore a vast island, befriend 151 original creatures and fly over the sea on their backs.</p>
+<a class="botao" href="https://drive.usercontent.google.com/download?id=1pyzec6N-CYLsFFDYQYaf__Lgp9swwLl_&amp;export=download&amp;confirm=t"><span class="pt">Descarregar o jogo</span><span class="en">Download the game</span></a>
+<p class="nota"><span class="pt">Versão de teste 0.20, grátis, para Windows. 3,4 GB. <a href="https://drive.google.com/file/d/1pyzec6N-CYLsFFDYQYaf__Lgp9swwLl_/view">Não começou? Abre no Google Drive.</a></span><span class="en">Test version 0.20, free, for Windows. 3.4 GB. <a href="https://drive.google.com/file/d/1pyzec6N-CYLsFFDYQYaf__Lgp9swwLl_/view">Didn't start? Open it on Google Drive.</a></span></p>
+</div></div>
+<section><div class="meio">
+<h2><span class="pt">Vê o trailer</span><span class="en">Watch the trailer</span></h2>
+<video controls preload="none" poster="img/trailer.jpg" src="trailer.mp4"></video>
+</div></section>
+<section style="padding-top:0"><div class="meio">
+<h2><span class="pt">O que podes fazer</span><span class="en">What you can do</span></h2>
+<div class="fotos">
+<figure><img loading="lazy" src="img/09_voa.jpg" alt=""><figcaption><span class="pt">Voar por cima da cidade e do mar</span><span class="en">Fly over the city and the sea</span></figcaption></figure>
+<figure><img loading="lazy" src="img/04_luta.jpg" alt=""><figcaption><span class="pt">Lutar por turnos com a tua equipa</span><span class="en">Fight turn-based battles with your team</span></figcaption></figure>
+<figure><img loading="lazy" src="img/10_vila_hud.jpg" alt=""><figcaption><span class="pt">Seguir a história de vila em vila</span><span class="en">Follow the story from village to village</span></figcaption></figure>
+<figure><img loading="lazy" src="img/08_pesca.jpg" alt=""><figcaption><span class="pt">Pescar com calma na praia</span><span class="en">Take it easy and fish on the beach</span></figcaption></figure>
+</div></div></section>
+<section class="instalar"><div class="meio">
+<h2><span class="pt">Como instalar</span><span class="en">How to install</span></h2>
+<ol class="pt"><li>Descarrega o ficheiro e espera até acabar.</li><li>Carrega nele com o botão direito do rato e escolhe <b>Extrair tudo</b>.</li><li>Abre a pasta que apareceu, entra em <b>Windows</b> e carrega duas vezes em <b>Faunora.exe</b>.</li><li>O Windows pode avisar que não conhece o jogo, porque ainda não tem assinatura digital. Para abrir, carrega em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>.</li></ol>
+<ol class="en"><li>Download the file and wait for it to finish.</li><li>Right-click it and choose <b>Extract All</b>.</li><li>Open the new folder, go into <b>Windows</b> and double-click <b>Faunora.exe</b>.</li><li>Windows may say it doesn't recognise the game, because it isn't digitally signed yet. To open it, click <b>More info</b>, then <b>Run anyway</b>.</li></ol>
+</div></section>
+<section><div class="meio dois">
+<div><h2><span class="pt">Teclas</span><span class="en">Controls</span></h2>
+<dl><dt><kbd>WASD</kbd></dt><dd><span class="pt">Andar</span><span class="en">Walk</span></dd><dt><kbd>Shift</kbd></dt><dd><span class="pt">Correr</span><span class="en">Run</span></dd><dt><kbd>E</kbd></dt><dd><span class="pt">Falar e interagir</span><span class="en">Talk and interact</span></dd><dt><kbd>F</kbd></dt><dd><span class="pt">Capturar</span><span class="en">Capture</span></dd><dt><kbd>R</kbd> <kbd>V</kbd></dt><dd><span class="pt">Montar e voar</span><span class="en">Ride and fly</span></dd><dt><kbd>Tab</kbd></dt><dd><span class="pt">Mochila e equipa</span><span class="en">Bag and team</span></dd><dt><kbd>M</kbd></dt><dd><span class="pt">Mapa</span><span class="en">Map</span></dd><dt><kbd>F5</kbd></dt><dd><span class="pt">Gravar</span><span class="en">Save</span></dd></dl></div>
+<div><h2><span class="pt">O teu computador</span><span class="en">Your computer</span></h2>
+<p class="pt">Sugestão para jogar bem: Windows 10 ou 11 (64 bits), 16 GB de memória, placa gráfica GTX 1660 ou RX 5600 XT (6 GB) e 15 GB livres no disco.</p><p class="en">Suggested to play well: 64-bit Windows 10 or 11, 16 GB of memory, a GTX 1660 or RX 5600 XT graphics card (6 GB) and 15 GB of free disk space.</p>
+<p class="pt"><b>Isto é um teste.</b> Podes encontrar erros. Se encontrares, diz a quem te enviou esta página o que estavas a fazer e, se puderes, manda uma imagem.</p><p class="en"><b>This is a test version.</b> You may run into bugs. If you do, tell whoever sent you this page what you were doing and add a screenshot if you can.</p></div>
+</div></section>
+</main>
+<footer><div class="meio"><span class="pt">Parte da arte, o início do trailer e as vozes em português foram feitos com a ajuda de inteligência artificial.</span><span class="en">Some of the art, the opening of the trailer and the Portuguese voices were made with the help of AI tools.</span></div></footer>
+<script>
+const r=document.documentElement,b=document.getElementById('lingua');
+function l(x){r.lang=x;b.textContent=x=='en'?'Português':'English';document.title=x=='en'?'Faunora: test version':'Faunora: versão de teste'}
+l(/^pt/i.test(navigator.language)?'pt-PT':'en');
+b.onclick=()=>l(r.lang=='en'?'pt-PT':'en');
+</script>
+</body></html>
