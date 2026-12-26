@@ -21,14 +21,20 @@ const BICHOS = [
   { id: 'solmeria', nome: 'Solméria', tipo: 'brasa', tam: 1.9, lendaria: true, pt: 'Diz-se que o primeiro verão nasceu da sua sombra.', en: 'They say the first summer was born from its shadow.' },
   { id: 'oceanor', nome: 'Oceanor', tipo: 'mare', tam: 1.75, voa: true, lendaria: true, pt: 'Foi ele que ensinou as ondas a voltar.', en: 'It was the one who taught the waves to come back.' },
   { id: 'verdania', nome: 'Verdânia', tipo: 'folha', tam: 1.95, lendaria: true, pt: 'Onde pisa, nasce um bosque que ainda não estava no mapa.', en: 'Where it steps, a forest grows that wasn’t on the map yet.' },
-  { id: 'lunatero', nome: 'Lunatero', tipo: 'rocha', tam: 1.85, lendaria: true, pt: 'Acorda uma vez por século para ver a lua cheia.', en: 'Wakes up once a century to see the full moon.' }
+  { id: 'lunatero', nome: 'Lunatero', tipo: 'rocha', tam: 1.85, lendaria: true, pt: 'Acorda uma vez por século para ver a lua cheia.', en: 'Wakes up once a century to see the full moon.' },
+  { id: 'vulcorao', nome: 'Vulcorão', tipo: 'brasa', tam: 1.75, lendaria: true, pt: 'Dormiu tanto tempo na cratera que a lava lhe tomou a forma.', en: 'It slept in the crater for so long that the lava took its shape.' },
+  { id: 'abissalia', nome: 'Abissália', tipo: 'mare', tam: 1.75, voa: true, lendaria: true, pt: 'Só sobe à tona quando o mar inteiro se cala.', en: 'It only surfaces when the whole sea falls silent.' },
+  { id: 'bosquerao', nome: 'Bosquerão', tipo: 'folha', tam: 1.8, lendaria: true, pt: 'Onde ele se deita, na primavera nasce um bosque.', en: 'Wherever it lies down, a forest grows in spring.' },
+  { id: 'serracristal', nome: 'Serracristal', tipo: 'rocha', tam: 1.85, lendaria: true, pt: 'Diz-se que foi ele que abriu os caminhos da serra.', en: 'They say it opened the paths across the mountains.' },
+  { id: 'ventalia', nome: 'Ventália', tipo: 'vento', tam: 1.85, lendaria: true, pt: 'Leva as nuvens de um lado ao outro do céu, uma a uma.', en: 'Carries the clouds across the sky, one by one.' },
+  { id: 'eclipsar', nome: 'Eclipsar', tipo: 'sombra', tam: 1.8, lendaria: true, pt: 'Tapa a lua com o dorso para poder passear sem ser visto.', en: 'Hides the moon behind its back so it can wander unseen.' }
 ];
 const bicho = id => BICHOS.find(b => b.id === id);
 const nomeTipo = b => L(TIPOS[b.tipo]) + (b.lendaria ? L({ pt: ', lendário', en: ', legendary' }) : '');
 
 /* ---------- Língua ---------- */
-const TITULO = { pt: 'Faunora: faz amizade com 165 criaturas originais', en: 'Faunora: befriend 165 original creatures' };
-const RESUMO = { pt: 'Explora uma ilha, faz amizade com 165 criaturas originais e voa nas costas delas por cima do mar. Versão de teste grátis para Windows.', en: 'Explore an island, befriend 165 original creatures and fly over the sea on their backs. Free test version for Windows.' };
+const TITULO = { pt: 'Faunora: faz amizade com 171 criaturas originais', en: 'Faunora: befriend 171 original creatures' };
+const RESUMO = { pt: 'Explora uma ilha, faz amizade com 171 criaturas originais e voa nas costas delas por cima do mar. Versão de teste grátis para Windows.', en: 'Explore an island, befriend 171 original creatures and fly over the sea on their backs. Free test version for Windows.' };
 const video = $('#video'), tocar = $('#tocar');
 const outraLingua = [];
 function lingua(x) {
