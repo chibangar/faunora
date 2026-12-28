@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="sem-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Faunora Journal: all 171 creatures</title>
+<meta name="description" content="Every creature in Faunora, with its element, attributes, moves, evolutions and where it lives.">
+<meta name="theme-color" content="#063a5c">
+<meta property="og:type" content="website"><meta property="og:title" content="Faunora Journal: all 171 creatures">
+<meta property="og:description" content="Every creature in Faunora, with its element, attributes, moves, evolutions and where it lives.">
+<meta property="og:image" content="https://chibangar.github.io/faunora/img/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icone.png">
+<link rel="preload" href="fontes/m-plus-rounded-1c-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=410"><link rel="stylesheet" href="css/novo.css?v=410"><link rel="stylesheet" href="css/diario.css?v=410">
+<script src="js/arranque.js?v=410"></script>
+</head>
+<body class="diario">
+<svg hidden aria-hidden="true">
+  <symbol id="t0" viewBox="0 0 24 24"><path d="M12 1.5 14.6 9.4 22.5 12l-7.9 2.6L12 22.500l-2.600-7.900L1.500 12l7.900-2.600z"/></symbol>
+  <symbol id="t1" viewBox="0 0 24 24"><path d="M12.700 1.500c.8 4.300 6.800 6.700 6.800 13A7.500 7.500 0 0 1 12 22.500a7.500 7.500 0 0 1-7.500-7.700c0-3.300 1.900-5.300 3.300-7.300.5 1.700 1.200 2.600 2.200 3.200C9.800 7.200 10.600 3.800 12.700 1.500z"/></symbol>
+  <symbol id="t2" viewBox="0 0 24 24"><path d="M12 1.500c3.500 4.900 7 8.700 7 13.200a7 7 0 0 1-14 0c0-4.500 3.500-8.300 7-13.200z"/></symbol>
+  <symbol id="t3" viewBox="0 0 24 24"><path d="M21.500 2.500c.6 9.600-3 16.500-10.700 16.500-2 0-3.700-.7-4.900-1.800L3.300 21.800 1.700 20.300l3-3.400C1.700 9.300 9.300 3.400 21.500 2.500zM7.400 15.200c2.500-3.400 5.300-5.700 8.900-7.400-4.400 1-7.700 3-10 6z"/></symbol>
+  <symbol id="t4" viewBox="0 0 24 24"><path d="M14.500 1 4 13.700h6.600L8.800 23 20 9.700h-7z"/></symbol>
+  <symbol id="t5" viewBox="0 0 24 24"><path d="M7 3.500h9.500L22.500 11l-4 9.500H6L1.500 12.500zM8.200 6l-3 5.700 5.300-.9L14.600 6z"/></symbol>
+  <symbol id="t6" viewBox="0 0 24 24"><path d="M2 8.200h11.200a2 2 0 1 0-1.900-2.700L8.700 4.600A4.800 4.800 0 1 1 13.200 11H2zM2 12.700h15.700a4.300 4.300 0 1 1-4.100 5.700l2.600-.9a1.600 1.600 0 1 0 1.500-2.100H2zM2 17.100h8v2.700H2z"/></symbol>
+  <symbol id="t7" viewBox="0 0 24 24"><path d="M14.800 1.800A10.300 10.300 0 1 0 22.200 16 9.300 9.300 0 0 1 14.800 1.800z"/></symbol>
+  <symbol id="estrela" viewBox="0 0 24 24"><path d="m12 1.800 3.100 6.700 7.300.8-5.400 5 1.500 7.200L12 17.900l-6.500 3.600L7 14.300l-5.400-5 7.300-.8z"/></symbol>
+</svg>
+<a class="saltar" href="#lista"><span class="pt">Passar para as criaturas</span><span class="en">Skip to the creatures</span></a>
+<header class="barra">
+  <a class="marca" href="./" aria-label="Faunora"><img src="img/logo.webp" width="1000" height="220" alt=""></a>
+  <nav data-aria-pt="Páginas" data-aria-en="Pages" aria-label="Pages"><a href="./"><span class="pt">Início</span><span class="en">Home</span></a><a href="./#ilhas"><span class="pt">Ilhas</span><span class="en">Islands</span></a><a href="diario.html" aria-current="page"><span class="pt">Diário</span><span class="en">Journal</span></a><a href="./#instalar"><span class="pt">Descarregar</span><span class="en">Download</span></a></nav>
+  <button class="som" id="som" type="button" aria-pressed="false" data-aria-pt="Música do jogo" data-aria-en="Game music" aria-label="Game music"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cx" d="M4 9.2v5.6h3.6L13 19.3V4.7L7.6 9.2z"/><path class="on" d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m16.4 9.4 5.2 5.2m0-5.2-5.2 5.2"/></svg></button>
+  <audio id="musica" loop preload="none" src="media/musica.mp3"></audio>
+  <button class="lingua" id="lingua" type="button" lang="pt-PT">Português</button>
+</header>
+<main>
+<section class="capa"><div class="largo">
+  <h1><span class="pt">Diário do Faunora</span><span class="en">Faunora Journal</span></h1>
+  <p class="pt">As 171 criaturas do jogo, com o elemento, os golpes, as evoluções e o sítio onde vive cada uma. Se preferes descobri-las a jogar, não leias tudo.</p>
+  <p class="en">All 171 creatures in the game, with their element, moves, evolutions and where each one lives. If you would rather discover them as you play, don’t read it all.</p>
+  <noscript><p>Precisas de JavaScript para ver o Diário. / You need JavaScript to see the Journal.</p></noscript>
+</div></section>
+<section id="lista"><div class="largo">
+  <div class="filtros">
+    <div class="procura"><input id="procura" type="search" autocomplete="off" spellcheck="false" data-aria-pt="Procurar por nome ou número" data-aria-en="Search by name or number" aria-label="Search by name or number"></div>
+    <select class="ordem" id="ordem" data-aria-pt="Ordenar" data-aria-en="Sort" aria-label="Sort"></select>
+    <div class="tipos" id="tipos" role="group" data-aria-pt="Filtrar por elemento" data-aria-en="Filter by element" aria-label="Filter by element"></div>
+  </div>
+  <div class="corpo">
+    <div><p class="conta" id="conta" role="status"></p><ul class="grelha" id="grelha"></ul><p class="nada" id="nada" hidden><span class="pt">Nenhuma criatura com esse nome ou número.</span><span class="en">No creature has that name or number.</span></p></div>
+    <aside class="lado" id="lado" tabindex="-1" data-aria-pt="Página da criatura" data-aria-en="Creature page" aria-label="Creature page"><div class="pagina" id="pagina"></div></aside>
+  </div>
+</div></section>
+<section class="elementos"><div class="largo">
+  <h2><span class="pt">Que elemento ganha a qual</span><span class="en">Which element beats which</span></h2>
+  <ul id="forcas"></ul>
+  <div class="chama"><a class="botao" href="./#instalar"><span class="pt">Descarregar grátis</span><span class="en">Download for free</span></a><p><span class="pt">Escolhe a primeira e vai encontrá-las nas ilhas.</span><span class="en">Pick your first one and go and find them on the islands.</span></p></div>
+</div></section>
+</main>
+<footer><div class="largo">
+  <img src="img/logo.webp" width="1000" height="220" alt="Faunora" loading="lazy">
+  <p class="pt">Parte da arte e dos sons foi feita com a ajuda de inteligência artificial.</p><p class="en">Some of the art and sounds were made with the help of AI tools.</p>
+  <p class="pt">Esta página não usa cookies nem estatísticas. <a href="licencas.txt">Licenças dos componentes</a></p><p class="en">This page uses no cookies or analytics. <a href="licencas.txt">Component licences</a></p>
+</div></footer>
+<dialog id="janela" data-aria-pt="Página da criatura" data-aria-en="Creature page" aria-label="Creature page"></dialog>
+<script src="diario-dados.js?v=410"></script>
+<script type="module" src="js/diario.js?v=410"></script>
+</body>
+</html>

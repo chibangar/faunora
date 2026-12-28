@@ -29,3 +29,4 @@
 .som svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.som .cx{fill:currentColor}
 .som .on,.som[aria-pressed=true] .off{display:none}.som[aria-pressed=true] .on{display:inline}.som[aria-pressed=true]{background:var(--sol)}
 @media(max-width:1020px){.som{margin-left:auto}.lingua{margin-left:0}.barra{gap:.7rem}}
+.todas{margin-top:1.8rem}

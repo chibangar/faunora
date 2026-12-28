@@ -46,7 +46,7 @@ function lingua(x) {
   outraLingua.forEach(f => f());
 }
 $('#lingua').addEventListener('click', () => {
-  lingua(pt() ? 'en' : 'pt-PT');
+  lingua(pt() ? 'en' : 'pt-PT'); try { localStorage.setItem('faunora-lingua', pt() ? 'pt' : 'en'); } catch {}
   const u = new URL(location.href); u.searchParams.set('lang', pt() ? 'pt' : 'en'); history.replaceState(null, '', u);
 });
 
