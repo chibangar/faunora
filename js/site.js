@@ -3,8 +3,6 @@ const raiz = document.documentElement, D = window.FAUNORA;
 const pt = () => raiz.lang.startsWith('pt'), L = o => o[pt() ? 'pt' : 'en'];
 
 /* ---------- Dados do jogo ---------- */
-$$('[data-descarga]').forEach(a => { a.href = D.descarregar; a.rel = 'noopener'; });
-$$('[data-drive]').forEach(a => { a.href = D.drive; a.rel = 'noopener'; });
 $$('[data-versao]').forEach(e => { e.textContent = D.versao; });
 $$('[data-tamanho]').forEach(e => { e.textContent = D.tamanho[e.dataset.tamanho]; });
 
@@ -33,8 +31,8 @@ const bicho = id => BICHOS.find(b => b.id === id);
 const nomeTipo = b => L(TIPOS[b.tipo]) + (b.lendaria ? L({ pt: ', lendário', en: ', legendary' }) : '');
 
 /* ---------- Língua ---------- */
-const TITULO = { pt: 'Faunora: faz amizade com 171 criaturas originais', en: 'Faunora: befriend 171 original creatures' };
-const RESUMO = { pt: 'Explora uma ilha, faz amizade com 171 criaturas originais e voa nas costas delas por cima do mar. Versão de teste grátis para Windows.', en: 'Explore an island, befriend 171 original creatures and fly over the sea on their backs. Free test version for Windows.' };
+const TITULO = { pt: 'Faunora: oito ilhas, 171 criaturas originais', en: 'Faunora: eight islands, 171 original creatures' };
+const RESUMO = { pt: 'Apanha o barco para oito ilhas, faz amizade com 171 criaturas originais e vence 14 ginásios. Versão de teste grátis para Windows.', en: 'Take the boat to eight islands, befriend 171 original creatures and beat 14 gyms. Free test version for Windows.' };
 const video = $('#video'), tocar = $('#tocar');
 const outraLingua = [];
 function lingua(x) {
@@ -82,57 +80,44 @@ function escolher(b) {
 escolher(escolhida); outraLingua.push(ficha);
 
 /* ---------- Barra ---------- */
-new IntersectionObserver(x => $('#barra').classList.toggle('cheia', !x[0].isIntersecting), { rootMargin: '-76px 0px 0px 0px', threshold: 0 }).observe($('.entrada'));
+new IntersectionObserver(x => $('#barra').classList.toggle('cheia', !x[0].isIntersecting), { rootMargin: '-76px 0px 0px 0px', threshold: 0 }).observe($('#entrada'));
 
-/* ---------- Cenas em 3D ---------- */
-const poucoMov = matchMedia('(prefers-reduced-motion: reduce)');
-let ilha = null, parado = poucoMov.matches, hora = 'dia', cena = null;
-const achadas = new Set(), inicio = $('#inicio'), eti = $('#etiqueta');
-const temWebGL = (() => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; g.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch { return false; } })();
-const trazer = () => cena || (cena = import('./cena.js'));
+/* ---------- Mapa das ilhas ---------- */
+const SITIOS = [
+  { id: 'aldeia', x: 50, y: 63, n: { pt: 'Vila da Aurora', en: 'Aurora Village' }, t: { pt: 'É aqui que tudo começa: a fonte, a feira e a tua primeira criatura.', en: 'Where it all begins: the fountain, the market and your first creature.' } },
+  { id: 'luzeiro', x: 49, y: 90, n: { pt: 'Luzeiro', en: 'Luzeiro' }, t: { pt: 'A cidade do farol. Há mais de cem anos que a luz nunca falhava, até ontem.', en: 'The lighthouse city. For over a hundred years its light never failed, until yesterday.' } },
+  { id: 'lilas', x: 85, y: 53, n: { pt: 'Floresta Lilás', en: 'Lilac Forest' }, t: { pt: 'Copas cor-de-rosa até ao mar e um labirinto de sebes para te perderes.', en: 'Pink treetops down to the sea, and a hedge maze to get lost in.' } },
+  { id: 'pantano', x: 83, y: 84, n: { pt: 'Pântano das Luzes', en: 'Marsh of Lights' }, t: { pt: 'Água parada, uma torre assombrada e um casarão onde ninguém mora.', en: 'Still water, a haunted tower and a manor where nobody lives.' } },
+  { id: 'coral', x: 20, y: 86, n: { pt: 'Costa Coral', en: 'Coral Coast' }, t: { pt: 'Palmeiras, casas azuis e o passadiço onde se pesca.', en: 'Palm trees, blue houses and the pier where people fish.' } },
+  { id: 'vermelha', x: 11, y: 60, n: { pt: 'Serra Vermelha', en: 'Red Ridge' }, t: { pt: 'Terra encarnada, rochedos altos e o Caminho dos Campeões.', en: 'Red earth, tall crags and the Trail of Champions.' } },
+  { id: 'dunas', x: 14, y: 33, n: { pt: 'Dunas Douradas', en: 'Golden Dunes' }, t: { pt: 'Areia, cactos e um oásis escondido para quem procurar bem.', en: 'Sand, cacti and a hidden oasis for those who look carefully.' } },
+  { id: 'vulcao', x: 17, y: 15, n: { pt: 'Terras de Cinza', en: 'Ash Lands' }, t: { pt: 'Um vulcão adormecido, árvores secas e telhados cor de brasa.', en: 'A sleeping volcano, bare trees and ember-red roofs.' } },
+  { id: 'neve', x: 48, y: 13, n: { pt: 'Terras Brancas', en: 'White Lands' }, t: { pt: 'Neve, pinheiros gelados, um farol e uma central abandonada.', en: 'Snow, frozen pines, a lighthouse and an abandoned power station.' } },
+  { id: 'planalto', x: 79, y: 24, n: { pt: 'Planalto dos Ventos', en: 'Windy Plateau' }, t: { pt: 'Moinhos, relva alta e a Grande Árvore.', en: 'Windmills, tall grass and the Great Tree.' } }
+];
+let sitio = SITIOS[2];
+for (const s of SITIOS) { const k = document.createElement('button'); k.type = 'button'; k.dataset.id = s.id; k.className = 'x' + s.id; k.append(document.createElement('span')); k.addEventListener('click', () => ver(s)); $('#carta').append(k); }
+function ver(s) {
+  sitio = s; $('#p-img').src = 'img/' + s.id + '.webp'; $('#p-nome').textContent = L(s.n); $('#p-texto').textContent = L(s.t);
+  $$('#carta button').forEach((k, i) => { k.firstChild.textContent = L(SITIOS[i].n); k.setAttribute('aria-pressed', String(SITIOS[i] === s)); });
+}
+ver(sitio); outraLingua.push(() => ver(sitio));
 
-function contar() {
-  const n = achadas.size, b = $('#achadas'); if (!n) { b.textContent = ''; return; }
-  b.textContent = n >= 8 ? L({ pt: 'Encontraste as oito!', en: 'You found all eight!' }) : achadas.has('vitralim') || n < 7 ? L({ pt: `Encontraste ${n} de 8.`, en: `Found ${n} of 8.` }) : L({ pt: 'Falta uma, que só sai à noite.', en: 'One left. It only comes out at night.' });
+/* ---------- Descarga ---------- */
+function partes() {
+  $('#partes').replaceChildren(...D.partes.map((p, i) => { const a = document.createElement('a'); a.className = 'botao'; a.href = p.url; a.rel = 'noopener'; const s = document.createElement('small'); s.textContent = p.gb.toLocaleString(raiz.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0GB'; a.append(L({ pt: 'Parte ', en: 'Part ' }) + (i + 1), s); return a; }));
 }
-let naEtiqueta = null, tempo = 0;
-function etiqueta(id) {
-  const b = bicho(id); naEtiqueta = b; eti.dataset.tipo = b.tipo; eti.children[0].textContent = b.nome; eti.children[1].textContent = nomeTipo(b); eti.children[2].textContent = L(b); eti.hidden = false;
-  clearTimeout(tempo); tempo = setTimeout(semEtiqueta, 6500);
-}
-function semEtiqueta() { eti.hidden = true; naEtiqueta = null; ilha && ilha.esquecer(); }
-outraLingua.push(() => { contar(); if (naEtiqueta) etiqueta(naEtiqueta.id); });
+partes(); outraLingua.push(partes);
 
-function mudarHora(h) {
-  hora = h; inicio.dataset.hora = h; $$('.horas button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hora === h)));
-  $('meta[name=theme-color]').content = { dia: '#4fb3ef', tarde: '#6b86d6', noite: '#0d1a4a' }[h]; ilha && ilha.hora(h);
-}
-$$('.horas button').forEach(b => b.addEventListener('click', () => mudarHora(b.dataset.hora)));
-function pausar(p) { parado = p; $('#parar').setAttribute('aria-pressed', String(p)); ilha && ilha.pausar(p); mostra && mostra.pausar(p); }
+/* ---------- Vídeo da entrada e criaturas em 3D ---------- */
+const poucoMov = matchMedia('(prefers-reduced-motion: reduce)'), fundo = $('#fundo');
+let parado = poucoMov.matches;
+function pausar(p) { parado = p; $('#parar').setAttribute('aria-pressed', String(p)); if (p) fundo.pause(); else fundo.play().catch(() => {}); mostra && mostra.pausar(p); }
 $('#parar').addEventListener('click', () => pausar(!parado)); poucoMov.addEventListener('change', e => pausar(e.matches));
-
-async function ligarIlha() {
-  const { criarIlha } = await trazer(), tela = $('#ilha');
-  ilha = await criarIlha(tela, {
-    quieto: parado, zona: inicio,
-    aoTocar(id) { achadas.add(id); etiqueta(id); contar(); $('#voz').textContent = `${bicho(id).nome}. ${nomeTipo(bicho(id))}. ${L(bicho(id))}`; },
-    aoFarol() { mudarHora(hora === 'noite' ? 'dia' : 'noite'); },
-    aoLargar: semEtiqueta,
-    aoSeguir(x, y) { const m = eti.offsetWidth / 2 + 12, w = inicio.clientWidth; eti.style.transform = `translate(${Math.min(w - m, Math.max(m, x))}px, ${Math.max(eti.offsetHeight + 84, y)}px) translate(-50%, -100%)`; }
-  });
-  ilha.hora(hora); $('#mandos').hidden = false; $('#parar').setAttribute('aria-pressed', String(parado));
-  requestAnimationFrame(() => requestAnimationFrame(() => { tela.classList.add('pronta'); inicio.classList.add('viva'); }));
-  let n = -1;
-  tela.addEventListener('keydown', e => {
-    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-    if (d) { e.preventDefault(); ilha.rodar(d[0], d[1]); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const v = ilha.visiveis(); n = (n + 1) % v.length; ilha.tocarNome(v[n]); }
-    else if (e.key === 'Escape') semEtiqueta();
-  });
-  await ilha.resto;
-}
+new IntersectionObserver(x => { if (!parado) x[0].isIntersecting ? fundo.play().catch(() => {}) : fundo.pause(); }).observe(fundo);
+const temWebGL = (() => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; g.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch { return false; } })();
 async function ligarMostra() {
-  const { criarMostra } = await trazer(), tela = $('#palco');
+  const { criarMostra } = await import('./cena.js'), tela = $('#palco');
   mostra = await criarMostra(tela, { quieto: parado });
   let pedido; do { pedido = escolhida; await mostra.mostrar(pedido); } while (pedido !== escolhida);
   tela.classList.add('pronta');
@@ -142,8 +127,7 @@ async function ligarMostra() {
   });
 }
 lingua(raiz.lang); ecra(false);
+pausar(parado);
 if (temWebGL) {
-  const falha = e => { console.warn('Faunora 3D:', e && e.message); };
-  ligarIlha().catch(falha);
-  const o = new IntersectionObserver(x => { if (x.some(k => k.isIntersecting)) { o.disconnect(); ligarMostra().catch(falha); } }, { rootMargin: '500px' }); o.observe($('#criaturas'));
+  const o = new IntersectionObserver(x => { if (x.some(k => k.isIntersecting)) { o.disconnect(); ligarMostra().catch(e => console.warn('Faunora 3D:', e && e.message)); } }, { rootMargin: '500px' }); o.observe($('#criaturas'));
 } else raiz.classList.add('sem-3d');

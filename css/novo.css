@@ -1,0 +1,26 @@
+/* Desenho da versão 0.40: mar fundo, areia e mapa das ilhas */
+:root{--noite:#063a5c;--mar:#0f6ea8;--ceu:#cdeefa;--nuvem:#fffaf0;--sol:#ffc93c;--sol2:#c9780a}
+.barra{color:#fff;text-shadow:0 1px 6px #063a5c99}.barra.cheia{text-shadow:none}.lingua{text-shadow:none}
+.inicio{background:var(--noite);color:#fff;display:flex;align-items:flex-end;height:min(100svh,1100px);min-height:600px;max-height:none}
+.inicio::before{background:linear-gradient(#063a5c55,#063a5c00 24%,#063a5c00 38%,#063a5ce0 92%)!important;opacity:1}.inicio::after{display:none}
+#fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.inicio .entrada{position:relative;left:auto;right:auto;top:auto;transform:none;pointer-events:auto;width:min(1160px,100% - 2.5rem);margin:0 auto;padding-bottom:clamp(2rem,6vh,4rem);z-index:2}
+.inicio .entrada h1 img{width:min(100%,680px);margin-left:-.4rem;filter:drop-shadow(0 6px 18px #063a5c80)}
+.inicio .lema{max-width:33rem;margin:1rem 0 1.4rem}.inicio .ver{color:#fff}
+.inicio .parar{position:absolute;right:clamp(1.25rem,3vw,2.5rem);bottom:clamp(1.25rem,4vh,2.5rem);z-index:3;color:#fff;background:#063a5ccc;min-height:44px}.inicio .parar[aria-pressed=true]{background:var(--sol);color:var(--noite)}
+.intro{max-width:44rem;margin:.9rem 0 0;font-size:1.12rem}
+.ilhas{background:#287cb6;color:#fff}
+.viagem{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(1.5rem,3.5vw,3rem);align-items:center;margin-top:2rem}
+.carta{position:relative;aspect-ratio:1}.carta img{width:100%;height:100%;-webkit-mask:radial-gradient(closest-side at 50% 50%,#000 92%,#0000 100%) ;mask:linear-gradient(90deg,#0000,#000 5% 95%,#0000),linear-gradient(#0000,#000 5% 95%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.carta button{position:absolute;translate:-50% -50%;min-height:44px;min-width:44px;padding:0;border:0;background:none}
+.carta button span{display:block;background:var(--nuvem);color:var(--noite);font-weight:800;font-size:.92rem;line-height:1.15;padding:.42rem .75rem;border-radius:10px;white-space:nowrap;box-shadow:0 3px 0 #063a5c80;transition:transform .15s}
+.carta button:hover span{transform:translateY(-3px)}.carta button[aria-pressed=true] span{background:var(--sol)}
+.postal{background:var(--nuvem);color:var(--tinta);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #063a5c59}.postal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.postal figcaption{padding:1.3rem 1.6rem 1.6rem;min-height:9.2rem}.postal h3{font:400 1.8rem/1.15 Dela,"Arial Black",sans-serif;margin-bottom:.5rem}
+.novo{background:#ffe7a8}.novo li::marker{color:var(--sol2)}
+.instalar{background:#e3f5fc}.instalar .pc{background:#fff}.instalar .intro{margin:-.6rem 0 1.3rem}
+.partes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:2.2rem}.partes .botao{text-align:center}.partes small{display:block;font-size:.95rem;margin-top:.2rem}
+@media(max-width:900px){.viagem{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.carta{margin-inline:-.6rem}.carta button span{font-size:.72rem;padding:.3rem .45rem;border-radius:7px}.inicio .parar{top:4.6rem;bottom:auto}.fotos .larga{grid-column:1/-1}}
+@media(max-width:860px),(max-aspect-ratio:19/20){.inicio .entrada h1 img{width:min(100%,440px)}}
+.xaldeia{left:50%;top:63%}.xluzeiro{left:49%;top:90%}.xlilas{left:85%;top:53%}.xpantano{left:83%;top:84%}.xcoral{left:20%;top:86%}.xvermelha{left:11%;top:60%}.xdunas{left:14%;top:33%}.xvulcao{left:17%;top:15%}.xneve{left:48%;top:13%}.xplanalto{left:79%;top:24%}

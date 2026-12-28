@@ -13,12 +13,14 @@ As criaturas, casas, árvores, imagens e vídeos deste site vêm do Faunora. Nã
 Alguns desenhos, modelos 3D, sons, músicas e vozes do jogo foram criados com a ajuda de programas de
 inteligência artificial que correm no computador de quem o fez. O jogo, que se vê nas fotografias e no
 trailer, usa também recursos CC0 (domínio público) de Quaternius, Poly Haven, Kenney, VRoid Project e de
-autores do OpenGameArt.
+autores do OpenGameArt. Inclui ainda recursos gratuitos da Fab (Epic Games),
+usados dentro do jogo com a licença da Fab.
 
 The creatures, houses, trees, images and videos on this site come from Faunora. They are not free to reuse.
 Some of the game's drawings, 3D models, sounds, music and voices were made with the help of AI tools running
 on its maker's own computer. The game, as seen in the screenshots and the trailer, also uses CC0 (public
 domain) assets by Quaternius, Poly Haven, Kenney, VRoid Project and OpenGameArt authors.
+It also includes free assets from Fab (Epic Games), used inside the game under the Fab licence.
 
 ==================== three.js ====================
 The MIT License

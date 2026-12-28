@@ -4,60 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
-<title>Faunora: befriend 171 original creatures</title>
-<meta name="description" content="Explore an island, befriend 171 original creatures and fly over the sea on their backs. Free test version for Windows.">
-<meta name="theme-color" content="#4fb3ef">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Faunora">
-<meta property="og:description" content="Explore an island, befriend 171 original creatures and fly over the sea on their backs.">
+<title>Faunora: eight islands, 171 original creatures</title>
+<meta name="description" content="Take the boat to eight islands, befriend 171 original creatures and beat 14 gyms. Free test version for Windows.">
+<meta name="theme-color" content="#0f6ea8">
+<meta property="og:type" content="website"><meta property="og:title" content="Faunora">
+<meta property="og:description" content="Take the boat to eight islands, befriend 171 original creatures and beat 14 gyms.">
 <meta property="og:image" content="https://chibangar.github.io/faunora/img/partilha.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icone.png">
 <link rel="preload" href="fontes/m-plus-rounded-1c-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/novo.css">
 <script src="js/arranque.js"></script>
 </head>
 <body>
-<a class="saltar" href="#trailer"><span class="pt">Passar para o conteúdo</span><span class="en">Skip to content</span></a>
-
+<a class="saltar" href="#ilhas"><span class="pt">Passar para o conteúdo</span><span class="en">Skip to content</span></a>
 <header class="barra" id="barra">
   <a class="marca" href="#inicio" aria-label="Faunora"><img src="img/logo.webp" width="1000" height="220" alt=""></a>
   <nav data-aria-pt="Secções" data-aria-en="Sections" aria-label="Sections">
-    <a href="#trailer">Trailer</a>
-    <a href="#criaturas"><span class="pt">Criaturas</span><span class="en">Creatures</span></a>
-    <a href="#jogo"><span class="pt">O jogo</span><span class="en">The game</span></a>
-    <a href="#fotografias"><span class="pt">Fotografias</span><span class="en">Screenshots</span></a>
-    <a href="#instalar"><span class="pt">Instalar</span><span class="en">Install</span></a>
+    <a href="#ilhas"><span class="pt">Ilhas</span><span class="en">Islands</span></a><a href="#trailer">Trailer</a><a href="#criaturas"><span class="pt">Criaturas</span><span class="en">Creatures</span></a><a href="#jogo"><span class="pt">O jogo</span><span class="en">The game</span></a><a href="#fotografias"><span class="pt">Fotografias</span><span class="en">Screenshots</span></a><a href="#instalar"><span class="pt">Descarregar</span><span class="en">Download</span></a>
   </nav>
   <button class="lingua" id="lingua" type="button" lang="pt-PT">Português</button>
 </header>
-
 <main>
-<section class="inicio" id="inicio" data-hora="dia">
-  <picture class="fixa"><source media="(max-aspect-ratio: 19/20)" srcset="img/ilha_alta.webp"><img src="img/ilha.webp" width="1920" height="1080" alt="" fetchpriority="high"></picture>
-  <canvas id="ilha" tabindex="0" role="img" aria-describedby="ajuda-ilha" data-aria-pt="Ilha do Faunora em 3D, com criaturas, casas e o farol" data-aria-en="Faunora island in 3D, with creatures, houses and the lighthouse" aria-label="Faunora island in 3D, with creatures, houses and the lighthouse"></canvas>
-  <div class="entrada">
+<section class="inicio" id="inicio">
+  <video id="fundo" muted loop playsinline preload="metadata" poster="img/ilhas.webp" aria-hidden="true" tabindex="-1"><source src="media/entrada.mp4" type="video/mp4"></video>
+  <div class="entrada" id="entrada">
     <h1><img src="img/logo.webp" width="1000" height="220" alt="Faunora"></h1>
-    <p class="lema pt">Explora uma ilha, faz amizade com 171 criaturas originais e voa nas costas delas por cima do mar.</p>
-    <p class="lema en">Explore an island, befriend 171 original creatures and fly over the sea on their backs.</p>
-    <p class="accoes">
-      <a class="botao" data-descarga><span class="pt">Descarregar o jogo</span><span class="en">Download the game</span></a>
-      <a class="ver" href="#trailer"><span class="pt">Ver o trailer</span><span class="en">Watch the trailer</span></a>
-    </p>
-    <p class="ficha"><span class="pt">Versão de teste <span data-versao></span>, grátis, para Windows. <span data-tamanho="pt"></span>.</span><span class="en">Test version <span data-versao></span>, free, for Windows. <span data-tamanho="en"></span>.</span></p>
-    <noscript><p class="ficha">Turn on JavaScript to see the download link. / Liga o JavaScript para veres a ligação de descarga.</p></noscript>
+    <p class="lema"><span class="pt">Apanha o barco. Há oito ilhas à tua espera e 171 criaturas para conhecer.</span><span class="en">Take the boat. Eight islands are waiting, with 171 creatures to meet.</span></p>
+    <p class="accoes"><a class="botao" href="#instalar"><span class="pt">Descarregar grátis</span><span class="en">Download for free</span></a><a class="ver" href="#trailer"><span class="pt">Ver o trailer</span><span class="en">Watch the trailer</span></a></p>
+    <p class="ficha"><span class="pt">Versão de teste <span data-versao></span> para Windows, <span data-tamanho="pt"></span>.</span><span class="en">Test version <span data-versao></span> for Windows, <span data-tamanho="en"></span>.</span></p>
   </div>
-  <div class="etiqueta" id="etiqueta" hidden><strong></strong><span class="tipo"></span><p></p></div>
-  <div class="mandos" id="mandos" hidden>
-    <p class="ajuda" id="ajuda-ilha"><span class="pt rato">Clica nas criaturas e arrasta para rodar.</span><span class="en rato">Click the creatures and drag to look around.</span><span class="pt dedo">Toca nas criaturas e arrasta para rodar.</span><span class="en dedo">Tap the creatures and drag to look around.</span> <b id="achadas"></b></p>
-    <div class="horas" role="group" data-aria-pt="Hora do dia" data-aria-en="Time of day" aria-label="Time of day">
-      <button type="button" data-hora="dia" aria-pressed="true"><span class="pt">Dia</span><span class="en">Day</span></button>
-      <button type="button" data-hora="tarde" aria-pressed="false"><span class="pt">Tarde</span><span class="en">Sunset</span></button>
-      <button type="button" data-hora="noite" aria-pressed="false"><span class="pt">Noite</span><span class="en">Night</span></button>
+  <button type="button" class="parar" id="parar" aria-pressed="false"><span class="pt">Parar o vídeo</span><span class="en">Pause the video</span></button>
+</section>
+
+<section class="ilhas" id="ilhas">
+  <div class="meio">
+    <h2><span class="pt">Escolhe para onde vais</span><span class="en">Choose where to go</span></h2>
+    <p class="intro"><span class="pt">Este é o mapa do jogo. Começas na Vila da Aurora e o barco leva-te cada vez mais longe. Carrega num sítio para o ver.</span><span class="en">This is the map from the game. You start in Aurora Village, and the boat takes you further and further. Pick a place to see it.</span></p>
+    <div class="viagem">
+      <div class="carta" id="carta"><img src="img/mapa.webp" width="1200" height="1200" data-alt-pt="Mapa de Faunora: a ilha grande ao centro, Luzeiro a sul e oito ilhas à volta" data-alt-en="Map of Faunora: the main island in the centre, Luzeiro to the south and eight islands around it" alt="Map of Faunora"></div>
+      <figure class="postal" id="postal"><img id="p-img" src="img/lilas.webp" width="1600" height="900" alt=""><figcaption aria-live="polite"><h3 id="p-nome"></h3><p id="p-texto"></p></figcaption></figure>
     </div>
-    <button type="button" class="parar" id="parar" aria-pressed="false"><span class="pt">Parar<i> movimento</i></span><span class="en">Pause<i> motion</i></span></button>
   </div>
-  <p class="so-leitor" id="voz" aria-live="polite"></p>
 </section>
 
 <section class="trailer" id="trailer">
@@ -65,7 +53,7 @@
     <h2><span class="pt">Vê o trailer</span><span class="en">Watch the trailer</span></h2>
     <div class="ecra" id="ecra">
       <video id="video" controls preload="none" playsinline poster="img/trailer.webp" width="1920" height="1080" src="media/trailer_en.mp4" data-aria-pt="Trailer do Faunora" data-aria-en="Faunora trailer" aria-label="Faunora trailer"></video>
-      <button type="button" class="tocar" id="tocar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg><span class="pt">Ver com som, 1 min 23 s</span><span class="en">Play with sound, 1 min 23 s</span></button>
+      <button type="button" class="tocar" id="tocar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg><span class="pt">Ver com som, 1 min 26 s</span><span class="en">Play with sound, 1 min 26 s</span></button>
     </div>
   </div>
 </section>
@@ -74,8 +62,8 @@
   <div class="meio">
     <div class="topo-cri">
       <h2><span class="pt">Conhece as criaturas</span><span class="en">Meet the creatures</span></h2>
-      <p class="pt">São 171, de sete elementos. Onze são lendárias, de nível 100, e cada uma vive num esconderijo da ilha.</p>
-      <p class="en">There are 171 of them, across seven elements. Eleven are legendary, at level 100, and each one lives in its own hideout on the island.</p>
+      <p class="pt">São 171, de sete elementos. Onze são lendárias, de nível 100, e cada uma tem a sua casa no mundo.</p>
+      <p class="en">There are 171 of them, across seven elements. Eleven are legendary, at level 100, and each one has its own home in the world.</p>
     </div>
     <div class="mostra">
       <div class="palco">
@@ -95,23 +83,21 @@
   <div class="meio">
     <h2><span class="pt">O que podes fazer</span><span class="en">What you can do</span></h2>
     <div class="captura">
-      <img loading="lazy" src="img/captura.webp" srcset="img/captura_p.webp 800w, img/captura.webp 1600w" sizes="(max-width: 860px) 100vw, 640px" width="1600" height="900" data-alt-pt="Fitas de luz a enrolar um escaravelho durante uma captura" data-alt-en="Ribbons of light wrapping around a beetle during a capture" alt="Ribbons of light wrapping around a beetle during a capture">
-      <div>
-        <h3><span class="pt">Captura com lanternas de luz</span><span class="en">Capture with lanterns of light</span></h3>
-        <ol class="pt"><li>Lança a lanterna. Uma fita de luz envolve a criatura.</li><li>Acende as pétalas, carregando no momento certo.</li><li>Se a lanterna florir, ganhaste uma nova amizade.</li></ol>
-        <ol class="en"><li>Throw the lantern. A ribbon of light wraps around the creature.</li><li>Light the petals by pressing at the right moment.</li><li>If the lantern blooms, you have made a new friend.</li></ol>
-      </div>
+      <img loading="lazy" src="img/captura.webp" srcset="img/captura_p.webp 800w, img/captura.webp 1600w" sizes="(max-width:860px) 100vw, 640px" width="1600" height="900" data-alt-pt="Um escaravelho a confiar no jogador depois de a lanterna florir" data-alt-en="A beetle trusting the player after the lantern bloomed" alt="A beetle trusting the player after the lantern bloomed">
+      <div><h3><span class="pt">Captura com lanternas de luz</span><span class="en">Capture with lanterns of light</span></h3>
+        <ol class="pt"><li>Lança a lanterna à criatura.</li><li>Acende as luzes, carregando no momento certo.</li><li>Se a lanterna florir, ganhaste uma nova amizade.</li></ol>
+        <ol class="en"><li>Throw the lantern at the creature.</li><li>Light the lamps by pressing at the right moment.</li><li>If the lantern blooms, you have made a new friend.</li></ol></div>
     </div>
     <div class="feitos">
-      <article><img loading="lazy" src="img/voar_p.webp" srcset="img/voar_p.webp 800w, img/voar.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="800" height="450" alt=""><h3><span class="pt">Voa por cima da cidade</span><span class="en">Fly over the city</span></h3><p class="pt">Sobe para as costas de uma criatura de Vento e vai até onde quiseres, por terra e por mar.</p><p class="en">Climb onto a Wind creature and go wherever you like, over land and sea.</p></article>
-      <article><img loading="lazy" src="img/combate_p.webp" srcset="img/combate_p.webp 800w, img/combate.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="800" height="450" alt=""><h3><span class="pt">Luta por turnos</span><span class="en">Fight turn-based battles</span></h3><p class="pt">Acerta no momento certo, junta golpes especiais e desperta a Forma Aurora. Há catorze ginásios para vencer.</p><p class="en">Time your strikes, use special moves and awaken the Aurora Form. There are fourteen gyms to beat.</p></article>
-      <article><img loading="lazy" src="img/montar_p.webp" srcset="img/montar_p.webp 800w, img/montar.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="800" height="450" alt=""><h3><span class="pt">Monta as tuas criaturas</span><span class="en">Ride your creatures</span></h3><p class="pt">Atravessa a floresta lilás, o deserto e a neve, ou passeia por Luzeiro de bicicleta.</p><p class="en">Cross the lilac forest, the desert and the snow, or cycle around the city of Luzeiro.</p></article>
-      <article><img loading="lazy" src="img/historia_p.webp" srcset="img/historia_p.webp 800w, img/historia.webp 1280w" sizes="(max-width: 860px) 100vw, 540px" width="800" height="446" alt=""><h3><span class="pt">Vive a história</span><span class="en">Live the story</span></h3><p class="pt">Há mais de cem anos que a luz do Farol de Luzeiro nunca falha. Ontem, tremeu. Descobre porquê em nove cenas de cinema.</p><p class="en">For over a hundred years, the light of the Luzeiro Lighthouse has never failed. Yesterday, it trembled. Find out why in nine cinematic scenes.</p></article>
+<article><img loading="lazy" src="img/aurora_p.webp" srcset="img/aurora_p.webp 800w, img/aurora.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="800" height="450" alt=""><h3><span class="pt">Combates por turnos</span><span class="en">Turn-based battles</span></h3><p class="pt">Acerta no momento certo, descobre os pontos fracos e desperta a Forma Aurora.</p><p class="en">Time your strikes, find weak spots and awaken the Aurora Form.</p></article>
+<article><img loading="lazy" src="img/ginasio_p.webp" srcset="img/ginasio_p.webp 800w, img/ginasio.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="800" height="450" alt=""><h3><span class="pt">14 ginásios</span><span class="en">14 gyms</span></h3><p class="pt">Atravessa labirintos com alavancas e portões até chegares ao líder.</p><p class="en">Work through mazes of levers and gates to reach the leader.</p></article>
+<article><img loading="lazy" src="img/voar_p.webp" srcset="img/voar_p.webp 800w, img/voar.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="800" height="450" alt=""><h3><span class="pt">Voa, monta e nada</span><span class="en">Fly, ride and swim</span></h3><p class="pt">Sobe para as costas das tuas criaturas e vai por terra, pelo mar ou pelo céu.</p><p class="en">Climb onto your creatures and travel by land, sea or sky.</p></article>
+<article><img loading="lazy" src="img/noite_p.webp" srcset="img/noite_p.webp 800w, img/noite.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="800" height="450" alt=""><h3><span class="pt">O dia e a noite contam</span><span class="en">Day and night matter</span></h3><p class="pt">Há criaturas que só saem depois de escurecer. Volta aos mesmos sítios com as estrelas.</p><p class="en">Some creatures only come out after dark. Go back to the same places under the stars.</p></article>
     </div>
     <div class="novo">
       <h3><span class="pt">Novo na versão <span data-versao></span></span><span class="en">New in version <span data-versao></span></span></h3>
-      <ul class="pt"><li>Seis lendários novos. Agora são onze, de nível 100, cada um no seu esconderijo.</li><li>Vila inicial refeita, com praça de pedra, água na fonte, flores e uma banca de fruta.</li><li>Casas de quatro cores nas aldeias.</li></ul>
-      <ul class="en"><li>Six new legendaries. There are now eleven, all level 100, each in its own hideout.</li><li>A rebuilt starting village, with a stone square, a running fountain, flowers and a fruit stall.</li><li>Village houses in four colours.</li></ul>
+      <ul class="pt"><li>Um mundo novo, com uma ilha grande e oito ilhas à volta, cada uma com vila e ginásio.</li><li>Barcos para viajar entre as ilhas.</li><li>Grutas maiores, uma torre assombrada, um casarão e uma central abandonada.</li><li>Uma reserva natural com criaturas mais raras.</li><li>Labirintos e música própria nos ginásios.</li><li>Menus novos.</li></ul>
+      <ul class="en"><li>A new world: one main island and eight islands around it, each with a town and a gym.</li><li>Boats to travel between the islands.</li><li>Bigger caves, a haunted tower, a manor and an abandoned power station.</li><li>A nature reserve with rarer creatures.</li><li>Mazes and their own music in the gyms.</li><li>New menus.</li></ul>
     </div>
   </div>
 </section>
@@ -120,13 +106,13 @@
   <div class="meio">
     <h2><span class="pt">Fotografias do jogo</span><span class="en">Screenshots</span></h2>
     <div class="fotos" id="fotos">
-      <a class="larga" href="img/criaturas.webp"><img loading="lazy" src="img/criaturas.webp" width="1600" height="900" data-alt-pt="Criaturas reunidas numa avenida de Luzeiro" data-alt-en="Creatures gathered on an avenue in Luzeiro" alt="Creatures gathered on an avenue in Luzeiro"></a>
-      <a href="img/aurora.webp"><img loading="lazy" src="img/aurora_p.webp" width="800" height="450" data-alt-pt="Fulgoraz na Forma Aurora durante um combate" data-alt-en="Fulgoraz in its Aurora Form during a battle" alt="Fulgoraz in its Aurora Form during a battle"></a>
-      <a href="img/noite.webp"><img loading="lazy" src="img/noite_p.webp" width="800" height="450" data-alt-pt="Criaturas que só saem à noite, na praça da aldeia" data-alt-en="Creatures that only come out at night, in the village square" alt="Creatures that only come out at night, in the village square"></a>
-      <a href="img/deserto.webp"><img loading="lazy" src="img/deserto_p.webp" width="800" height="450" data-alt-pt="A atravessar o deserto em cima de um touro" data-alt-en="Crossing the desert on a bull" alt="Crossing the desert on a bull"></a>
-      <a href="img/farol.webp"><img loading="lazy" src="img/farol_p.webp" width="800" height="446" data-alt-pt="O Farol de Luzeiro aceso por cima da cidade, à noite" data-alt-en="The Luzeiro Lighthouse shining over the city at night" alt="The Luzeiro Lighthouse shining over the city at night"></a>
-      <a href="img/bicicleta.webp"><img loading="lazy" src="img/bicicleta_p.webp" width="800" height="450" data-alt-pt="A andar de bicicleta em Luzeiro" data-alt-en="Cycling through Luzeiro" alt="Cycling through Luzeiro"></a>
-      <a href="img/ginasio.webp"><img loading="lazy" src="img/ginasio_p.webp" width="800" height="450" data-alt-pt="A falar com o líder de um ginásio" data-alt-en="Talking to a gym leader" alt="Talking to a gym leader"></a>
+<a class="larga" href="img/criaturas.webp"><img loading="lazy" src="img/criaturas_p.webp" width="800" height="450" data-alt-pt="Criaturas reunidas numa rua da Floresta Lilás" data-alt-en="Creatures gathered on a street in the Lilac Forest" alt="Creatures gathered on a street in the Lilac Forest"></a>
+<a href="img/aldeia.webp"><img loading="lazy" src="img/aldeia_p.webp" width="800" height="450" data-alt-pt="A passear na Vila da Aurora com uma raposa" data-alt-en="Walking through Aurora Village with a fox" alt="Walking through Aurora Village with a fox"></a>
+<a href="img/montar.webp"><img loading="lazy" src="img/montar_p.webp" width="800" height="450" data-alt-pt="A cavalo na Floresta Lilás" data-alt-en="Riding through the Lilac Forest" alt="Riding through the Lilac Forest"></a>
+<a href="img/combate.webp"><img loading="lazy" src="img/combate_p.webp" width="800" height="450" data-alt-pt="Um combate por turnos" data-alt-en="A turn-based battle" alt="A turn-based battle"></a>
+<a href="img/barco.webp"><img loading="lazy" src="img/barco_p.webp" width="800" height="450" data-alt-pt="O cais e os barcos" data-alt-en="The pier and the boats" alt="The pier and the boats"></a>
+<a href="img/farol.webp"><img loading="lazy" src="img/farol_p.webp" width="800" height="450" data-alt-pt="O Farol de Luzeiro à noite" data-alt-en="The Luzeiro Lighthouse at night" alt="The Luzeiro Lighthouse at night"></a>
+<a href="img/ginasio.webp"><img loading="lazy" src="img/ginasio_p.webp" width="800" height="450" data-alt-pt="Dentro do labirinto de um ginásio" data-alt-en="Inside a gym maze" alt="Inside a gym maze"></a>
     </div>
   </div>
 </section>
@@ -134,11 +120,12 @@
 <section class="instalar" id="instalar">
   <div class="meio">
     <div class="passos">
-      <h2><span class="pt">Como instalar</span><span class="en">How to install</span></h2>
-      <ol class="pt"><li>Descarrega o ficheiro e espera até acabar.</li><li>Carrega nele com o botão direito do rato e escolhe <b>Extrair tudo</b>.</li><li>Abre a pasta que apareceu, entra em <b>Windows</b> e carrega duas vezes em <b>Faunora.exe</b>.</li><li>O Windows pode avisar que não conhece o jogo, porque ainda não tem assinatura digital. Para abrir, carrega em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>.</li></ol>
-      <ol class="en"><li>Download the file and wait for it to finish.</li><li>Right-click it and choose <b>Extract All</b>.</li><li>Open the new folder, go into <b>Windows</b> and double-click <b>Faunora.exe</b>.</li><li>Windows may say it doesn’t recognise the game, because it isn’t digitally signed yet. To open it, click <b>More info</b>, then <b>Run anyway</b>.</li></ol>
-      <p class="accoes"><a class="botao" data-descarga><span class="pt">Descarregar o jogo</span><span class="en">Download the game</span></a></p>
-      <p class="ficha"><span class="pt">Versão <span data-versao></span>, <span data-tamanho="pt"></span>. <a data-drive>Não começou? Abre no Google Drive.</a></span><span class="en">Version <span data-versao></span>, <span data-tamanho="en"></span>. <a data-drive>Didn’t start? Open it on Google Drive.</a></span></p>
+      <h2><span class="pt">Descarrega e joga</span><span class="en">Download and play</span></h2>
+      <p class="intro"><span class="pt">O jogo vem em duas partes. Precisas das duas.</span><span class="en">The game comes in two parts. You need both.</span></p>
+      <div class="partes" id="partes"></div>
+      <noscript><p>Turn on JavaScript to see the download links. / Liga o JavaScript para veres as ligações.</p></noscript>
+      <ol class="pt"><li>Descarrega a parte 1 e a parte 2.</li><li>Carrega na parte 1 com o botão direito do rato, escolhe <b>Extrair tudo</b> e escreve <b>C:\Faunora</b> como pasta.</li><li>Faz o mesmo com a parte 2, para a <b>mesma pasta</b>.</li><li>Abre <b>C:\Faunora\Faunora_v0.40</b> e carrega duas vezes em <b>Faunora.exe</b>.</li><li>O Windows pode avisar que não conhece o jogo, porque ainda não tem assinatura digital. Para abrir, carrega em <b>Mais informações</b> e depois em <b>Executar mesmo assim</b>.</li></ol>
+      <ol class="en"><li>Download part 1 and part 2.</li><li>Right-click part 1, choose <b>Extract All</b> and type <b>C:\Faunora</b> as the folder.</li><li>Do the same with part 2, into the <b>same folder</b>.</li><li>Open <b>C:\Faunora\Faunora_v0.40</b> and double-click <b>Faunora.exe</b>.</li><li>Windows may say it doesn’t recognise the game, because it isn’t digitally signed yet. To open it, click <b>More info</b>, then <b>Run anyway</b>.</li></ol>
     </div>
     <div class="pc">
       <h3><span class="pt">O teu computador</span><span class="en">Your computer</span></h3>
@@ -177,7 +164,6 @@
   </div>
 </section>
 </main>
-
 <footer>
   <div class="meio">
     <img src="img/logo.webp" width="1000" height="220" alt="Faunora" loading="lazy">
@@ -185,12 +171,10 @@
     <p class="pt">Esta página não usa cookies nem estatísticas. <a href="licencas.txt">Licenças dos componentes</a></p><p class="en">This page uses no cookies or analytics. <a href="licencas.txt">Component licences</a></p>
   </div>
 </footer>
-
 <dialog id="grande" data-aria-pt="Fotografia" data-aria-en="Screenshot" aria-label="Screenshot">
   <img id="g-img" src="img/criaturas_p.webp" alt="">
   <div class="g-barra"><p id="g-texto"></p><button type="button" id="g-antes"><span class="pt">Anterior</span><span class="en">Previous</span></button><button type="button" id="g-depois"><span class="pt">Seguinte</span><span class="en">Next</span></button><button type="button" id="g-fechar"><span class="pt">Fechar</span><span class="en">Close</span></button></div>
 </dialog>
-
 <script src="dados.js"></script>
 <script type="module" src="js/site.js"></script>
 </body>
