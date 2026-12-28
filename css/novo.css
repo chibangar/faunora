@@ -24,3 +24,8 @@
 @media(max-width:560px){.carta{margin-inline:-.6rem}.carta button span{font-size:.72rem;padding:.3rem .45rem;border-radius:7px}.inicio .parar{top:4.6rem;bottom:auto}.fotos .larga{grid-column:1/-1}}
 @media(max-width:860px),(max-aspect-ratio:19/20){.inicio .entrada h1 img{width:min(100%,440px)}}
 .xaldeia{left:50%;top:63%}.xluzeiro{left:49%;top:90%}.xlilas{left:85%;top:53%}.xpantano{left:83%;top:84%}.xcoral{left:20%;top:86%}.xvermelha{left:11%;top:60%}.xdunas{left:14%;top:33%}.xvulcao{left:17%;top:15%}.xneve{left:48%;top:13%}.xplanalto{left:79%;top:24%}
+
+.som{flex:none;width:44px;height:44px;padding:9px;border:0;border-radius:12px;background:var(--nuvem);color:var(--noite);cursor:pointer}
+.som svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.som .cx{fill:currentColor}
+.som .on,.som[aria-pressed=true] .off{display:none}.som[aria-pressed=true] .on{display:inline}.som[aria-pressed=true]{background:var(--sol)}
+@media(max-width:1020px){.som{margin-left:auto}.lingua{margin-left:0}.barra{gap:.7rem}}

@@ -82,6 +82,40 @@ escolher(escolhida); outraLingua.push(ficha);
 /* ---------- Barra ---------- */
 new IntersectionObserver(x => $('#barra').classList.toggle('cheia', !x[0].isIntersecting), { rootMargin: '-76px 0px 0px 0px', threshold: 0 }).observe($('#entrada'));
 
+/* ---------- Música do jogo ----------
+   Os navegadores só deixam tocar som depois de a pessoa carregar na página: começa no primeiro clique. */
+const musica = $('#musica'), som = $('#som'), VOLUME = 0.32;
+let querSom = true, subida = 0;
+try { querSom = localStorage.getItem('faunora-som') !== 'nao'; } catch {}
+const mostrarSom = () => som.setAttribute('aria-pressed', String(!musica.paused));
+function tocarMusica() {
+  if (!querSom || document.hidden || !video.paused || !musica.paused) return;
+  musica.volume = 0;
+  musica.play().then(() => {
+    if (!querSom || document.hidden || !video.paused) return musica.pause();
+    clearInterval(subida);
+    subida = setInterval(() => { musica.volume = Math.min(VOLUME, musica.volume + 0.02); if (musica.volume >= VOLUME) clearInterval(subida); }, 90);
+  }).catch(() => {});
+}
+som.addEventListener('click', () => {
+  querSom = musica.paused;
+  try { localStorage.setItem('faunora-som', querSom ? 'sim' : 'nao'); } catch {}
+  if (querSom) { video.pause(); tocarMusica(); } else musica.pause();
+});
+musica.addEventListener('play', mostrarSom); musica.addEventListener('pause', mostrarSom);
+function primeiroGesto(e) {
+  if (e.target.closest && e.target.closest('#som, #tocar, #video')) return;
+  tocarMusica();
+}
+document.addEventListener('click', primeiroGesto); document.addEventListener('keydown', primeiroGesto);
+musica.addEventListener('playing', () => { document.removeEventListener('click', primeiroGesto); document.removeEventListener('keydown', primeiroGesto); }, { once: true });
+let antesDoTrailer = false;
+video.addEventListener('play', () => { antesDoTrailer = !musica.paused || antesDoTrailer; musica.pause(); });
+for (const ev of ['pause', 'ended']) video.addEventListener(ev, () => { if (antesDoTrailer && !video.seeking) { antesDoTrailer = false; tocarMusica(); } });
+let antesDeSair = false;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { antesDeSair = !musica.paused; musica.pause(); } else if (antesDeSair) tocarMusica(); });
+tocarMusica();
+
 /* ---------- Mapa das ilhas ---------- */
 const SITIOS = [
   { id: 'aldeia', x: 50, y: 63, n: { pt: 'Vila da Aurora', en: 'Aurora Village' }, t: { pt: 'É aqui que tudo começa: a fonte, a feira e a tua primeira criatura.', en: 'Where it all begins: the fountain, the market and your first creature.' } },

@@ -8,6 +8,8 @@ All components below allow commercial use.
 3. Dela Gothic One - SIL Open Font License 1.1 (fontes/)
 4. M PLUS Rounded 1c - SIL Open Font License 1.1 (fontes/)
 
+5. Música ambiente do jogo / Game background music (media/musica.mp3) - feita com / made with ACE-Step 1.5 (MIT)
+
 ARTE DO JOGO / GAME ART
 As criaturas, casas, árvores, imagens e vídeos deste site vêm do Faunora. Não são livres para reutilizar.
 Alguns desenhos, modelos 3D, sons, músicas e vozes do jogo foram criados com a ajuda de programas de
