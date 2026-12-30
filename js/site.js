@@ -1,10 +1,8 @@
+import { L, ligar, numero } from './linguas.js?v=460';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const raiz = document.documentElement, D = window.FAUNORA;
-const pt = () => raiz.lang.startsWith('pt'), L = o => o[pt() ? 'pt' : 'en'];
 
 /* ---------- Dados do jogo ---------- */
-$$('[data-versao]').forEach(e => { e.textContent = D.versao; });
-$$('[data-tamanho]').forEach(e => { e.textContent = D.tamanho[e.dataset.tamanho]; });
 
 const TIPOS = { brasa: { pt: 'Brasa', en: 'Ember' }, mare: { pt: 'Maré', en: 'Tide' }, folha: { pt: 'Folha', en: 'Leaf' }, faisca: { pt: 'Faísca', en: 'Spark' }, rocha: { pt: 'Rocha', en: 'Rock' }, vento: { pt: 'Vento', en: 'Wind' }, sombra: { pt: 'Sombra', en: 'Shadow' } };
 const BICHOS = [
@@ -25,30 +23,22 @@ const BICHOS = [
   { id: 'bosquerao', nome: 'Bosquerão', tipo: 'folha', tam: 1.8, lendaria: true, pt: 'Onde ele se deita, na primavera nasce um bosque.', en: 'Wherever it lies down, a forest grows in spring.' },
   { id: 'serracristal', nome: 'Serracristal', tipo: 'rocha', tam: 1.85, lendaria: true, pt: 'Diz-se que foi ele que abriu os caminhos da serra.', en: 'They say it opened the paths across the mountains.' },
   { id: 'ventalia', nome: 'Ventália', tipo: 'vento', tam: 1.85, lendaria: true, pt: 'Leva as nuvens de um lado ao outro do céu, uma a uma.', en: 'Carries the clouds across the sky, one by one.' },
+  { id: 'tempestral', nome: 'Tempestral', tipo: 'vento', tam: 1.15, voa: true, lendaria: true, pt: 'Diz a lenda que o primeiro farol foi feito a imitar a luz da cauda dela.', en: "Legend says the first lighthouse was built to copy the light of its tail." },
   { id: 'eclipsar', nome: 'Eclipsar', tipo: 'sombra', tam: 1.8, lendaria: true, pt: 'Tapa a lua com o dorso para poder passear sem ser visto.', en: 'Hides the moon behind its back so it can wander unseen.' }
 ];
 const bicho = id => BICHOS.find(b => b.id === id);
 const nomeTipo = b => L(TIPOS[b.tipo]) + (b.lendaria ? L({ pt: ', lendário', en: ', legendary' }) : '');
 
 /* ---------- Língua ---------- */
-const TITULO = { pt: 'Faunora: oito ilhas, 171 criaturas originais', en: 'Faunora: eight islands, 171 original creatures' };
-const RESUMO = { pt: 'Apanha o barco para oito ilhas, faz amizade com 171 criaturas originais e vence 14 ginásios. Versão de teste grátis para Windows.', en: 'Take the boat to eight islands, befriend 171 original creatures and beat 14 gyms. Free test version for Windows.' };
+const TITULO = { pt: 'Faunora: oito ilhas, 172 criaturas originais', en: 'Faunora: eight islands, 172 original creatures' };
+const RESUMO = { pt: 'Apanha o barco para oito ilhas, faz amizade com 172 criaturas originais e vence 14 ginásios. Versão de teste grátis para Windows.', en: 'Take the boat to eight islands, befriend 172 original creatures and beat 14 gyms. Free test version for Windows.' };
 const video = $('#video'), tocar = $('#tocar');
 const outraLingua = [];
-function lingua(x) {
-  raiz.lang = x; const k = pt() ? 'pt' : 'en', b = $('#lingua');
-  b.textContent = pt() ? 'English' : 'Português'; b.lang = pt() ? 'en' : 'pt-PT';
-  document.title = TITULO[k]; $('meta[name=description]').content = RESUMO[k];
-  $$('[data-aria-pt]').forEach(e => e.setAttribute('aria-label', e.getAttribute('data-aria-' + k)));
-  $$('[data-alt-pt]').forEach(e => { e.alt = e.getAttribute('data-alt-' + k); });
-  const src = 'media/trailer_' + k + '.mp4';
-  if (video.getAttribute('src') !== src) { video.pause(); video.src = src; ecra(false); }
+function textos() {
+  document.title = L(TITULO); $('meta[name=description]').content = L(RESUMO);
+  $$('[data-versao]').forEach(e => { e.textContent = D.versao; }); $$('[data-tamanho]').forEach(e => { e.textContent = numero(D.tamanho) + '\u00a0GB'; });
   outraLingua.forEach(f => f());
 }
-$('#lingua').addEventListener('click', () => {
-  lingua(pt() ? 'en' : 'pt-PT'); try { localStorage.setItem('faunora-lingua', pt() ? 'pt' : 'en'); } catch {}
-  const u = new URL(location.href); u.searchParams.set('lang', pt() ? 'pt' : 'en'); history.replaceState(null, '', u);
-});
 
 /* ---------- Trailer ---------- */
 function ecra(aTocar) { tocar.hidden = aTocar; video.controls = aTocar; }
@@ -139,7 +129,7 @@ ver(sitio); outraLingua.push(() => ver(sitio));
 
 /* ---------- Descarga ---------- */
 function partes() {
-  $('#partes').replaceChildren(...D.partes.map((p, i) => { const a = document.createElement('a'); a.className = 'botao'; a.href = p.url; a.rel = 'noopener'; const s = document.createElement('small'); s.textContent = p.gb.toLocaleString(raiz.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0GB'; a.append(L({ pt: 'Parte ', en: 'Part ' }) + (i + 1), s); return a; }));
+  $('#partes').replaceChildren(...D.partes.map((p, i) => { const a = document.createElement('a'); a.className = 'botao'; a.href = p.url; a.rel = 'noopener'; const s = document.createElement('small'); s.textContent = numero(p.gb) + '\u00a0GB'; a.append(L({ pt: 'Parte ', en: 'Part ' }) + (i + 1), s); return a; }));
 }
 partes(); outraLingua.push(partes);
 
@@ -151,7 +141,7 @@ $('#parar').addEventListener('click', () => pausar(!parado)); poucoMov.addEventL
 new IntersectionObserver(x => { if (!parado) x[0].isIntersecting ? fundo.play().catch(() => {}) : fundo.pause(); }).observe(fundo);
 const temWebGL = (() => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; g.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch { return false; } })();
 async function ligarMostra() {
-  const { criarMostra } = await import('./cena.js'), tela = $('#palco');
+  const { criarMostra } = await import('./cena.js?v=460'), tela = $('#palco');
   mostra = await criarMostra(tela, { quieto: parado });
   let pedido; do { pedido = escolhida; await mostra.mostrar(pedido); } while (pedido !== escolhida);
   tela.classList.add('pronta');
@@ -160,8 +150,11 @@ async function ligarMostra() {
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostra.saudar(); }
   });
 }
-lingua(raiz.lang); ecra(false);
+ecra(false); ligar(textos);
 pausar(parado);
 if (temWebGL) {
   const o = new IntersectionObserver(x => { if (x.some(k => k.isIntersecting)) { o.disconnect(); ligarMostra().catch(e => console.warn('Faunora 3D:', e && e.message)); } }, { rootMargin: '500px' }); o.observe($('#criaturas'));
 } else raiz.classList.add('sem-3d');
+
+// O botão da entrada descarrega o lançador e leva aos passos de instalação.
+$('#ja').addEventListener('click', () => { setTimeout(() => $('#instalar').scrollIntoView({ behavior: poucoMov.matches ? 'auto' : 'smooth' }), 60); });

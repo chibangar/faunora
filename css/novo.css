@@ -30,3 +30,9 @@
 .som .on,.som[aria-pressed=true] .off{display:none}.som[aria-pressed=true] .on{display:inline}.som[aria-pressed=true]{background:var(--sol)}
 @media(max-width:1020px){.som{margin-left:auto}.lingua{margin-left:0}.barra{gap:.7rem}}
 .todas{margin-top:1.8rem}
+
+/* 0.46: 8 línguas e lançador */
+.a-traduzir body{visibility:hidden}select.lingua{font:inherit;font-weight:800;cursor:pointer;max-width:9.5rem}select.lingua option{color:#063a5c;background:#fff}
+.lancar{margin:0 0 1.8rem}.lancar .botao{text-align:center}.lancar small{display:block;font-size:.95rem;margin-top:.2rem}
+.passos details{margin-top:2rem}.passos summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.passos .partes{margin:1rem 0}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-family:Dela,"Yu Gothic","Malgun Gothic","Microsoft YaHei","Hiragino Sans","PingFang SC",sans-serif;font-weight:800!important}

@@ -1,6 +1,6 @@
+import { T, ligar } from './linguas.js?v=460';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const raiz = document.documentElement, { ef, golpes, criaturas } = window.DIARIO;
-const pt = () => raiz.lang.startsWith('pt'), T = (a, b) => pt() ? a : b;
 const TIPOS = [['Neutro', 'Neutral'], ['Brasa', 'Ember'], ['Maré', 'Tide'], ['Folha', 'Leaf'], ['Faísca', 'Spark'], ['Rocha', 'Rock'], ['Vento', 'Wind'], ['Sombra', 'Shadow']];
 const VALORES = [['Vida', 'Health'], ['Ataque', 'Attack'], ['Defesa', 'Defense'], ['Velocidade', 'Speed']];
 const maior = Math.max(...criaturas.flatMap(c => c.v)), antes = new Map(criaturas.filter(c => c.evo).map(c => [c.evo[0], c]));
@@ -36,7 +36,7 @@ function filtros() {
   const b = (f, texto, ic) => { const k = el('button', { type: 'button', 'aria-pressed': String(filtro === f), 'data-f': f, 'data-t': f >= 0 && f < 8 ? f : undefined }, ic, texto, el('small', {}, String(conta(f)))); k.addEventListener('click', () => { filtro = f; $$('#tipos button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.f === f))); listar(); }); return k; };
   $('#tipos').replaceChildren(b(-1, T('Todas', 'All'), null), ...TIPOS.map((_, t) => conta(t) ? b(t, nomeTipo(t), icone('t' + t)) : null).filter(Boolean), b(8, T('Lendárias', 'Legendary'), icone('estrela')));
   const o = $('#ordem'), v = o.value || 'n';
-  o.replaceChildren(...[['n', T('Por número', 'By number')], ['a', T('Por nome', 'By name')], ...VALORES.map((x, i) => [String(i), T('Mais ', 'Highest ') + T(...x).toLowerCase()])].map(([a, b]) => el('option', { value: a }, b))); o.value = v;
+  o.replaceChildren(...[['n', T('Por número', 'By number')], ['a', T('Por nome', 'By name')], ...VALORES.map((x, i) => [String(i), T('Mais ' + x[0].toLowerCase(), 'Highest ' + x[1].toLowerCase())])].map(([a, b]) => el('option', { value: a }, b))); o.value = v;
   $('#procura').placeholder = T('Nome ou número', 'Name or number');
 }
 function visiveis() {
@@ -63,7 +63,7 @@ function pagina(c) {
     el('div.foto', {}, el('span.no', {}, no(c.n)), el('img', { src: foto(c.n), alt: c.nome, width: 360, height: 360 }), fechar, el('div.passa', {}, b('M15 4 7 12l8 8', T('Criatura anterior', 'Previous creature'), -1), b('m9 4 8 8-8 8', T('Criatura seguinte', 'Next creature'), 1))),
     el('div.texto', {},
       el('div.nome', {}, el('h2', {}, c.nome), selo(c.tipo)), c.lenda ? el('p.lenda', {}, T('Criatura lendária', 'Legendary creature')) : null, el('p.desc', {}, T(c.pt, c.en)),
-      el('h3', {}, T('Onde vive', 'Where it lives')), el('p', {}, T(...c.onde).replace(/^./, x => x.toUpperCase()) + '.'),
+      el('h3', {}, T('Onde vive', 'Where it lives')), el('p', {}, T(c.onde[0] + '.', c.onde[1] + '.').replace(/^./, x => x.toUpperCase())),
       el('h3', {}, T('Atributos', 'Attributes')), el('dl.valores', {}, VALORES.map(valor)),
       el('h3', {}, T('Em combate', 'In battle')), el('dl.luta', {}, lista(T('Forte contra', 'Strong against'), t => ef[c.tipo][t] > 1), lista(T('Cuidado com', 'Beware of'), t => ef[t][c.tipo] > 1), lista(T('Resiste a', 'Resists'), t => ef[t][c.tipo] < 1)),
       familia.length > 1 ? [el('h3', {}, T('Evolução', 'Evolution')), el('div.cadeia', {}, familia.flatMap((x, i) => [i ? el('em', {}, T('nível ', 'level ') + familia[i - 1].evo[1]) : null, el(x === c ? 'span.eu' : 'a', x === c ? {} : { href: '#' + x.id }, el('img', { src: foto(x.n), alt: '', width: 72, height: 72 }), x.nome)]))] : null,
@@ -72,7 +72,7 @@ function pagina(c) {
         el('tbody', {}, c.golpes.map(([nv, g]) => { const [a, e, t, f, pr, cura] = golpes[g]; return el('tr', {}, el('td', { 'data-t': t }, icone('t' + t), T(a, e)), el('td', {}, String(nv)), el('td', {}, cura ? T('cura ', 'heals ') + cura + '%' : f ? String(f) : '–'), el('td', {}, pr + '%')); })))));
 }
 const janela = $('#janela'), estreito = matchMedia('(max-width:1020px)');
-function andar(p) { const l = visiveis(), i = l.findIndex(x => x.c === atual); location.replace('#' + (l.length ? l[(Math.max(i, p > 0 ? -1 : 0) + p + l.length) % l.length].c : criaturas[(atual.n - 1 + p + 171) % 171]).id); }
+function andar(p) { const l = visiveis(), i = l.findIndex(x => x.c === atual); location.replace('#' + (l.length ? l[(Math.max(i, p > 0 ? -1 : 0) + p + l.length) % l.length].c : criaturas[(atual.n - 1 + p + 172) % 172]).id); }
 function abrir(c, mostra) {
   atual = c; pagina(c); cartas.forEach(x => x.c === c ? x.a.setAttribute('aria-current', 'true') : x.a.removeAttribute('aria-current'));
   if (estreito.matches) { janela.append($('#pagina')); if (mostra && !janela.open) janela.showModal(); janela.scrollTop = 0; } else { if (janela.open) janela.close(); $('#lado').append($('#pagina')); $('#lado').scrollTop = 0; }
@@ -88,19 +88,13 @@ addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || /IN
 $('#grelha').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash === location.hash) { e.preventDefault(); abrir(doEndereco(), true); } });
 
 /* ---------- Língua ---------- */
-function lingua(x) {
-  raiz.lang = x; const k = pt() ? 'pt' : 'en', b = $('#lingua'); b.textContent = pt() ? 'English' : 'Português'; b.lang = pt() ? 'en' : 'pt-PT';
-  document.title = T('Diário do Faunora: as 171 criaturas', 'Faunora Journal: all 171 creatures');
+function textos() {
+  document.title = T('Diário do Faunora: as 172 criaturas', 'Faunora Journal: all 172 creatures');
   $('meta[name=description]').content = T('Todas as criaturas do Faunora, com o elemento, os atributos, os golpes, as evoluções e o sítio onde vivem.', 'Every creature in Faunora, with its element, attributes, moves, evolutions and where it lives.');
-  $$('[data-aria-pt]').forEach(e => e.setAttribute('aria-label', e.getAttribute('data-aria-' + k)));
   filtros(); listar(); if (atual) pagina(atual);
   $('#forcas').replaceChildren(...TIPOS.map((_, t) => { const f = TIPOS.map((_, i) => i).filter(i => ef[t][i] > 1); return el('li', {}, selo(t), el('span', {}, f.length ? T('ganha a', 'beats') : T('não tem vantagem contra nenhum', 'has no advantage over any')), f.map(selo)); }));
 }
-$('#lingua').addEventListener('click', () => {
-  lingua(pt() ? 'en' : 'pt-PT'); try { localStorage.setItem('faunora-lingua', pt() ? 'pt' : 'en'); } catch {}
-  const u = new URL(location.href); u.searchParams.set('lang', pt() ? 'pt' : 'en'); history.replaceState(null, '', u);
-});
-lingua(raiz.lang); abrir(doEndereco() || criaturas[0], !!doEndereco());
+ligar(textos).then(() => abrir(doEndereco() || criaturas[0], !!doEndereco()));
 
 /* ---------- Música do jogo, como na página principal ---------- */
 const musica = $('#musica'), som = $('#som'); let quer = true;

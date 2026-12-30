@@ -1,0 +1,5 @@
+versao=0.46
+soma=bd12cdeedc8bd4b002c165c983c5ca21e5b3a5d0608767f8a6e863836d3ae846
+versoes=0.44,0.45
+lancador=1
+lancador_soma=f48a7ab35cd182def6ecac8ceb43a1a09ba31d00054dc797ecad69b884e5be1d
