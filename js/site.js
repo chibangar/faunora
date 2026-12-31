@@ -1,4 +1,4 @@
-import { L, ligar, numero } from './linguas.js?v=460';
+import { L, ligar, numero } from './linguas.js?v=470';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const raiz = document.documentElement, D = window.FAUNORA;
 
@@ -141,7 +141,7 @@ $('#parar').addEventListener('click', () => pausar(!parado)); poucoMov.addEventL
 new IntersectionObserver(x => { if (!parado) x[0].isIntersecting ? fundo.play().catch(() => {}) : fundo.pause(); }).observe(fundo);
 const temWebGL = (() => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; g.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch { return false; } })();
 async function ligarMostra() {
-  const { criarMostra } = await import('./cena.js?v=460'), tela = $('#palco');
+  const { criarMostra } = await import('./cena.js?v=470'), tela = $('#palco');
   mostra = await criarMostra(tela, { quieto: parado });
   let pedido; do { pedido = escolhida; await mostra.mostrar(pedido); } while (pedido !== escolhida);
   tela.classList.add('pronta');

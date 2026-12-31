@@ -8,7 +8,7 @@ export const L = o => T(o.pt, o.en);
 export const numero = n => n.toLocaleString(raiz.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const ingles = new Map($$('[data-i]').map(e => [e, e.innerHTML]));
 async function carregar(x) {
-  if (x !== 'en' && !x.startsWith('pt') && !dic[x]) { const r = await fetch('linguas/' + x + '.json?v=460'); if (!r.ok) throw new Error(r.status); dic[x] = await r.json(); }
+  if (x !== 'en' && !x.startsWith('pt') && !dic[x]) { const r = await fetch('linguas/' + x + '.json?v=470'); if (!r.ok) throw new Error(r.status); dic[x] = await r.json(); }
 }
 export async function lingua(x, depois) {
   try { await carregar(x); } catch { x = 'en'; }

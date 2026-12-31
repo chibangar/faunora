@@ -1,4 +1,4 @@
-import { T, ligar } from './linguas.js?v=460';
+import { T, ligar } from './linguas.js?v=470';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const raiz = document.documentElement, { ef, golpes, criaturas } = window.DIARIO;
 const TIPOS = [['Neutro', 'Neutral'], ['Brasa', 'Ember'], ['Maré', 'Tide'], ['Folha', 'Leaf'], ['Faísca', 'Spark'], ['Rocha', 'Rock'], ['Vento', 'Wind'], ['Sombra', 'Shadow']];
